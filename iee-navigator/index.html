@@ -1171,7 +1171,8 @@ function renderDl(){
   GRP="Evaluation consent";
   let con = "";
   if(c){
-    if(s.evalU==="school") con = li(`${evalShort(s)}: earliest likely date`, addSchool(c,s.evalN)) + liT("Note","Weekends skipped only. Add holidays and breaks.");
+    if(curState==="WA") con = li("Evaluation report due by (35 school days, est.)", addSchool(c,35)) + li("Eligibility meeting generally due by (40 school days, est.)", addSchool(c,40)) + liT("Note","Estimates skip weekends only. Holidays and school breaks move these dates later.");
+    else if(s.evalU==="school") con = li(`${evalShort(s)}: earliest likely date`, addSchool(c,s.evalN)) + liT("Note","Weekends skipped only. Add holidays and breaks.");
     else if(s.evalU==="calx") con = li("60 days from consent (before breaks)", add(c,60)) + liT("Note","Add any school vacation longer than 5 school days.");
     else con = li(`Evaluation due by (${evalShort(s)})`, add(c,s.evalN));
   }
